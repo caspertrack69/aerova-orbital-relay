@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050914">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 34'%3E%3Cpath d='M16 1 31 32H22L16 19 10 32H1L16 1Z' fill='%23A5E879'/%3E%3C/svg%3E">
+  <meta name="description" content="AEROVA: Orbital Relay. A playable, code-generated spaceflight design study by seorangrohman.">
+  <title>AEROVA — Orbital Relay</title>
+  <style>{{CSS}}</style>
+</head>
+<body class="antialiased">
+  <div id="app" class="app-shell">
+    <canvas id="space-canvas" tabindex="-1" aria-label="AEROVA three-dimensional flight scene"></canvas>
+    <div class="screen-grain" aria-hidden="true"></div>
+
+    <header class="topbar flex items-center justify-between">
+      <div class="brand" aria-label="AEROVA">
+        <svg class="brand-mark" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M16 1 31 32H22L16 19 10 32H1L16 1Z" fill="currentColor"/><path d="m16 26 3 6h-6l3-6Z" fill="currentColor"/></svg>
+        <div class="brand-type"><span class="brand-name">AEROVA</span><span class="brand-caption">FLIGHT SYSTEMS</span></div>
+      </div>
+      <div class="header-mission" aria-label="Mission status">
+        <span class="header-mission-code">ARV / 001</span>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="status-light" aria-hidden="true"></span>
+        <span id="app-state-label">SYSTEM READY</span>
+      </div>
+      <nav class="header-actions flex items-center" aria-label="Game settings">
+        <button class="icon-button" data-action="mute" type="button" aria-label="Mute sound" title="Sound · M">{{icon:speaker-wave}}</button>
+        <button class="icon-button" data-action="settings" type="button" aria-label="Open settings" title="Settings">{{icon:cog-6-tooth}}</button>
+        <button class="icon-button fullscreen-button" data-action="fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">{{icon:arrows-pointing-out}}</button>
+      </nav>
+    </header>
+
+    <main class="mission-stage">
+      <div id="boot" class="boot-status" role="status" aria-live="polite"><span class="boot-indicator" aria-hidden="true"></span>Preparing flight systems</div>
+
+      <section id="menu" class="menu-screen" aria-labelledby="mission-title">
+        <div class="mission-copy">
+          <div class="mission-eyebrow"><span class="eyebrow-index">MISSION 001</span><span class="eyebrow-rule" aria-hidden="true"></span><span>BEYOND THE HORIZON</span></div>
+          <h1 id="mission-title" class="hero-title"><span>ORBITAL</span><span>RELAY<span class="title-stop" aria-hidden="true">.</span></span></h1>
+          <p class="hero-description">Leave Earth behind.<br>Carry the signal to the Moon.</p>
+          <div class="mission-facts" aria-label="Mission details"><span><strong>75</strong> SECONDS</span><span><strong>03</strong> FLIGHT PHASES</span><span><strong>01</strong> PILOT</span></div>
+          <div class="menu-actions flex items-center">
+            <button class="button button-primary launch-button" data-action="play" type="button"><span>Begin mission</span>{{icon:play}}</button>
+            <button class="button button-text" data-action="controls" type="button">How to fly {{icon:information-circle}}</button>
+          </div>
+          <p id="best-label" class="personal-best">YOUR NEXT BEST STARTS HERE</p>
+
+          <div class="flight-route" aria-label="Flight route: launch, Earth orbit, lunar approach">
+            <div class="route-heading"><span>FLIGHT PLAN</span><span class="route-duration">75 SEC FLIGHT</span></div>
+            <ol class="route-stages">
+              <li class="route-stage route-stage-current"><span class="route-dot" aria-hidden="true"></span><span class="route-number">01</span><span class="route-name">Launch</span></li>
+              <li class="route-stage"><span class="route-dot" aria-hidden="true"></span><span class="route-number">02</span><span class="route-name">Earth orbit</span></li>
+              <li class="route-stage"><span class="route-dot" aria-hidden="true"></span><span class="route-number">03</span><span class="route-name">Lunar approach</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="craft-caption" aria-label="Mission vehicle">
+          <div class="craft-caption-heading"><span class="caption-cross" aria-hidden="true"></span><span>ARV—01</span></div>
+          <p>ORBITAL RELAY VEHICLE</p>
+          <span class="craft-caption-detail">FLIGHT SYSTEMS NOMINAL</span>
+        </aside>
+
+        <footer class="menu-footer flex items-center justify-between">
+          <p>A GAME STUDY BY <strong>seorangrohman</strong></p>
+          <button class="footer-link" data-action="about" type="button">About this project {{icon:information-circle}}</button>
+        </footer>
+      </section>
+
+      <div id="hud" class="hud-screen" hidden>
+        <div class="hud-top">
+          <section class="resource-instruments" aria-label="Flight resources">
+            <div class="resource resource-fuel">
+              <div class="instrument-label"><span>FUEL</span><span class="instrument-reading"><output id="fuel-value">100</output><span class="reading-unit">%</span></span></div>
+              <div class="meter-track"><div id="fuel-bar" class="meter-fill meter-fuel" style="width:100%"></div></div>
+            </div>
+            <div class="resource resource-rcs">
+              <div class="instrument-label"><span>RCS</span><span class="instrument-reading"><output id="rcs-value">100</output><span class="reading-unit">%</span></span></div>
+              <div class="meter-track"><div id="rcs-bar" class="meter-fill meter-rcs" style="width:100%"></div></div>
+            </div>
+            <p class="resource-footnote">PROPULSION SYSTEMS</p>
+          </section>
+
+          <section class="flight-progress" aria-label="Mission progress">
+            <div class="phase-heading"><span class="phase-marker" aria-hidden="true"></span><strong id="phase-label">LAUNCH</strong><span class="flight-time"><span id="time-value">01:15</span></span></div>
+            <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>
+            <p id="phase-caption">Clear the launch corridor</p>
+          </section>
+
+          <section class="score-instruments" aria-label="Score and shields">
+            <div class="score-readout"><span class="instrument-label">MISSION SCORE</span><output id="score-value">0000</output></div>
+            <div class="shield-readout">{{icon:shield-check}}<span><strong id="shield-value">3</strong><span class="shield-total"> / 3</span></span><span class="shield-word">SHIELD</span></div>
+            <div class="flight-actions flex items-center"><button class="icon-button" data-action="camera" type="button" aria-label="Change camera view" title="Change camera view">{{icon:rocket-launch}}</button><button class="icon-button" data-action="pause" type="button" aria-label="Pause mission" title="Pause · Esc">{{icon:pause}}</button></div>
+          </section>
+        </div>
+
+        <div class="flight-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div>
+        <div id="event-label" class="event-label" role="status" aria-live="polite" aria-atomic="true"></div>
+        <p id="flight-hint" class="flight-hint">Fly through cyan rings. Keep your shield intact.</p>
+
+        <div class="hud-bottom">
+          <div class="keyboard-guide" aria-label="Keyboard flight controls">
+            <div class="key-cluster"><kbd class="key-top">W</kbd><div class="flex items-center"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div>
+            <div class="key-description"><span>STEER</span><small>or arrow keys</small></div>
+            <span class="controls-divider" aria-hidden="true"></span>
+            <div class="boost-key"><kbd>SPACE</kbd><span>HOLD TO THRUST</span></div>
+          </div>
+          <section class="flight-telemetry" aria-label="Flight telemetry">
+            <div class="telemetry-row"><div><span>VELOCITY <small>KM/H</small></span><output id="speed-value">000</output></div><div><span>ALTITUDE <small>KM</small></span><output id="altitude-value">0.0</output></div><div><span>ROUTE <small>%</small></span><output id="distance-value">0</output></div></div>
+            <div class="thrust-instrument"><div class="instrument-label"><span>ENGINE THRUST</span><span><output id="thrust-value">0</output><span class="reading-unit">%</span></span></div><div class="meter-track"><div id="thrust-bar" class="meter-fill meter-thrust" style="width:0%"></div></div></div>
+          </section>
+        </div>
+
+        <div id="touch-controls" class="touch-controls" aria-label="Touch flight controls">
+          <div class="direction-pad">
+            <button class="steer-button steer-up" data-steer="up" type="button" aria-label="Fly up">{{icon:chevron-up}}</button>
+            <button class="steer-button steer-left" data-steer="left" type="button" aria-label="Fly left">{{icon:chevron-left}}</button>
+            <span class="steer-center" aria-hidden="true"></span>
+            <button class="steer-button steer-right" data-steer="right" type="button" aria-label="Fly right">{{icon:chevron-right}}</button>
+            <button class="steer-button steer-down" data-steer="down" type="button" aria-label="Fly down">{{icon:chevron-down}}</button>
+          </div>
+          <button class="touch-thrust" data-steer="boost" type="button" aria-label="Hold to increase thrust">{{icon:bolt}}<span>THRUST</span><small>HOLD</small></button>
+        </div>
+      </div>
+
+      <div id="countdown" class="countdown-screen" role="status" aria-live="assertive" hidden><span class="countdown-eyebrow">FLIGHT CONTROL</span><strong id="countdown-value">3</strong><span id="countdown-caption" class="countdown-caption">PREPARE FOR DEPARTURE</span></div>
+
+      <section id="results" class="results-screen" aria-labelledby="result-title" hidden>
+        <div class="results-copy">
+          <div id="result-eyebrow" class="mission-eyebrow">MISSION REPORT / 001</div>
+          <h2 id="result-title" class="result-title">RELAY<br>COMPLETE.</h2>
+          <p id="result-message" class="result-message">A signal carried. A new frontier reached.</p>
+          <div class="result-main-score"><span>MISSION SCORE</span><strong id="result-score">0000</strong></div>
+          <dl class="result-breakdown"><div><dt>SIGNALS</dt><dd id="result-signals">0</dd></div><div><dt>FINISH BONUS</dt><dd id="result-bonus">+500</dd></div><div><dt>PERSONAL BEST</dt><dd id="result-best">0000</dd></div></dl>
+          <div class="result-actions flex items-center"><button class="button button-primary" data-action="restart" type="button">Fly again {{icon:arrow-path}}</button><button class="button button-secondary" data-action="quit" type="button">Main menu</button></div>
+          <button class="footer-link result-about" data-action="about" type="button">Behind the mission {{icon:information-circle}}</button>
+        </div>
+        <div class="result-coordinate" aria-hidden="true"><span>END OF TRANSMISSION</span><span>AEROVA / ORBITAL RELAY</span></div>
+      </section>
+
+      <div id="unsupported" class="unsupported-screen" role="alert" hidden><div class="error-emblem">{{icon:information-circle}}</div><span class="dialog-eyebrow">FLIGHT SYSTEMS</span><h2>Unable to prepare<br>your flight.</h2><p id="unsupported-message">This browser could not start the 3D renderer. Try reloading or opening the game in a browser with WebGL 2 enabled.</p><div class="flex items-center justify-center gap-3"><button class="button button-primary" data-action="reload" type="button">Try again {{icon:arrow-path}}</button><button class="button button-secondary" data-action="about" type="button">About the project</button></div></div>
+    </main>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <dialog id="pause-dialog" class="mission-dialog pause-dialog" aria-labelledby="pause-title">
+    <div class="dialog-heading"><div><span class="dialog-eyebrow">FLIGHT ON HOLD</span><h2 id="pause-title">Take a breath.</h2></div><button class="icon-button dialog-close" data-action="resume" type="button" aria-label="Resume mission">{{icon:x-mark}}</button></div>
+    <p class="dialog-intro">Your mission is right where you left it.</p>
+    <div class="pause-menu"><button class="button button-primary" data-action="resume" type="button">Resume flight {{icon:play}}</button><button class="button button-secondary" data-action="restart" type="button">Restart mission {{icon:arrow-path}}</button><button class="button button-secondary" data-action="settings" type="button">Flight settings {{icon:cog-6-tooth}}</button><button class="button button-text" data-action="quit" type="button">Quit to main menu</button></div>
+    <p class="dialog-footnote">MISSION CLOCK PAUSED</p>
+  </dialog>
+
+  <dialog id="settings-dialog" class="mission-dialog settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><span class="dialog-eyebrow">YOUR COCKPIT</span><h2 id="settings-title">Flight settings</h2></div><button class="icon-button dialog-close" data-action="close-dialog" type="button" aria-label="Close settings">{{icon:x-mark}}</button></div>
+    <div class="settings-list">
+      <div class="setting-row setting-volume"><div class="setting-title"><label for="volume-control">Master volume</label><span id="volume-value" class="setting-value">35%</span></div><input id="volume-control" class="volume-range" type="range" min="0" max="100" value="35" aria-label="Master volume"></div>
+      <label class="setting-row setting-switch" for="mute-control"><span><strong>Mute audio</strong><small>Fly with visual feedback only.</small></span><input id="mute-control" type="checkbox" role="switch"><span class="switch-display" aria-hidden="true"></span></label>
+      <label class="setting-row setting-switch" for="motion-control"><span><strong>Reduced motion</strong><small>Less camera movement and screen shake.</small></span><input id="motion-control" type="checkbox" role="switch"><span class="switch-display" aria-hidden="true"></span></label>
+      <div class="setting-row setting-quality"><label for="quality-control"><strong>Visual quality</strong><small>Keep the flight smooth on your device.</small></label><select id="quality-control"><option value="balanced">Balanced</option><option value="low">Low</option></select></div>
+    </div>
+    <button class="button button-primary settings-done" data-action="close-dialog" type="button">Done {{icon:check}}</button>
+  </dialog>
+
+  <dialog id="controls-dialog" class="mission-dialog controls-dialog" aria-labelledby="controls-title">
+    <div class="dialog-heading"><div><span class="dialog-eyebrow">PREFLIGHT BRIEFING</span><h2 id="controls-title">You have control.</h2></div><button class="icon-button dialog-close" data-action="close-dialog" type="button" aria-label="Close flight controls">{{icon:x-mark}}</button></div>
+    <p class="dialog-intro">Your craft moves forward automatically. Guide it through the relay in 75 seconds.</p>
+    <div class="control-cards"><div class="control-card"><div class="control-card-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><h3>Find your line</h3><p>Use WASD or the arrow keys to steer. On touchscreens, use the direction pad.</p></div><div class="control-card"><div class="control-card-keys"><kbd>SPACE</kbd><span>or</span><kbd>SHIFT</kbd></div><h3>A little more thrust</h3><p>Hold to boost your engines. Thrust uses fuel; steering uses RCS. Keep an eye on both.</p></div></div>
+    <div class="flight-rules"><div><span class="rule-symbol rule-ring" aria-hidden="true"></span><p><strong>Follow the signal.</strong> Cyan rings refill your resources and earn 100 points each.</p></div><div><span class="rule-symbol rule-shield" aria-hidden="true">{{icon:shield-check}}</span><p><strong>Protect your craft.</strong> Avoid debris. Three hits end the mission.</p></div><div><span class="rule-symbol rule-finish" aria-hidden="true">{{icon:check}}</span><p><strong>Reach the Moon.</strong> Complete the 75-second flight for a 500-point bonus.</p></div></div>
+    <div class="controls-dialog-footer"><span><kbd>ESC</kbd> Pause <span class="shortcut-divider">/</span><kbd>M</kbd> Sound</span><button class="button button-primary" data-action="close-dialog" type="button">Ready to fly {{icon:check}}</button></div>
+  </dialog>
+
+  <dialog id="about-dialog" class="mission-dialog about-dialog" aria-labelledby="about-title">
+    <div class="dialog-heading"><div><span class="dialog-eyebrow">BEHIND THE MISSION</span><h2 id="about-title">Small mission.<br>Considered details.</h2></div><button class="icon-button dialog-close" data-action="close-dialog" type="button" aria-label="Close project information">{{icon:x-mark}}</button></div>
+    <p class="about-lead">AEROVA: Orbital Relay is an independent, playable game study by <strong>seorangrohman</strong>, exploring spaceflight through art direction, interaction, and code.</p>
+    <div class="about-details"><section><span>01 / DIRECTION</span><h3>A world with a point of view.</h3><p>Launchpad structures, a curved Earth, and a quiet lunar horizon frame one focused flight. Restrained instruments keep the journey in view.</p></section><section><span>02 / FEEL</span><h3>Every input has an answer.</h3><p>Craft motion, thruster effects, signal collection, and procedural sound connect your controls to the world.</p></section><section><span>03 / PROCESS</span><h3>Designed with an AI coding agent.</h3><p>Creative direction and iterative evaluation guide an AI-assisted implementation. Geometry, materials, effects, and audio are generated through code.</p></section></div>
+    <p class="about-scope">An arcade design study, not a realistic flight simulator. No accounts. No external game assets.</p>
+    <p id="renderer-note" class="about-scope">Checking the flight renderer.</p>
+    <div class="about-credit"><span>seorangrohman</span><span>CONCEPT · DIRECTION · AI-ASSISTED IMPLEMENTATION</span></div>
+    <button class="button button-secondary about-close" data-action="close-dialog" type="button">Back to the mission</button>
+  </dialog>
+
+  <noscript><div class="noscript-notice">AEROVA needs JavaScript to render the flight scene and run the game. Please enable JavaScript in your browser.</div></noscript>
+  <!-- {{LICENSES}} -->
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

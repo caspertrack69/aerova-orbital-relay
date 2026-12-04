@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "aerova-orbital",
+  "status": "partial",
+  "stack": [
+    "html",
+    "tailwindcss",
+    "vanilla-js",
+    "threejs",
+    "web-audio"
+  ],
+  "iconSet": "heroicons",
+  "catalog": "components.html",
+  "pages": [
+    {
+      "file": "index.html",
+      "title": "AEROVA: Orbital Relay",
+      "kind": "product",
+      "purpose": "Play a 75-second launch-to-lunar arcade mission",
+      "primaryInteraction": "Launch, fly through signal gates, avoid debris, and finish",
+      "referenceStatus": "adapted",
+      "referenceId": [
+        "ref-01",
+        "ref-02",
+        "ref-03"
+      ],
+      "status": "complete"
+    }
+  ],
+  "gameStates": [
+    "mission-menu",
+    "controls",
+    "countdown",
+    "launch",
+    "earth-orbit",
+    "lunar-approach",
+    "pause",
+    "settings",
+    "results",
+    "case-study",
+    "recovery"
+  ],
+  "scopeOverride": "The user-requested single HTML playable game supersedes the skill default of seven separate pages; no unrelated pages are added.",
+  "implementationStatus": "complete",
+  "qaReport": "qa-report.json",
+  "qaSummary": "Playable implementation complete; offline verification blocked by browser policy and primary WebGL unverified in this environment."
+}

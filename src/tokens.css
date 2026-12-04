@@ -1,0 +1,42 @@
+/* Generated from design-system.json; edit JSON and rebuild. */
+:root {
+  --ds-border-panel: 1px solid #28394B;
+  --ds-breakpoint-mobile: 48rem;
+  --ds-breakpoint-wide: 80rem;
+  --ds-color-background: #050914;
+  --ds-color-cyan: #5BD9ED;
+  --ds-color-danger: #F17C78;
+  --ds-color-line: #28394B;
+  --ds-color-muted: #91A3B7;
+  --ds-color-orange: #F5A66C;
+  --ds-color-primary: #A5E879;
+  --ds-color-surface: #0B1421;
+  --ds-color-text: #F3F6FA;
+  --ds-edge-space: 40px;
+  --ds-header-height: 84px;
+  --ds-radius-button: 9px;
+  --ds-radius-panel: 16px;
+  --ds-shadow-panel: 0 16px 48px rgb(0 0 0 / 0.22);
+  --ds-space-panel: 24px;
+  --ds-space-unit: 4px;
+  --ds-text-base: 16px;
+  --ds-font-body: Arial, Helvetica, sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ds-text-small: 12px;
+}
+
+@theme inline {
+  --color-void: var(--ds-color-background);
+  --color-cyan: var(--ds-color-cyan);
+  --color-danger: var(--ds-color-danger);
+  --color-line: var(--ds-color-line);
+  --color-muted: var(--ds-color-muted);
+  --color-amber: var(--ds-color-orange);
+  --color-lime: var(--ds-color-primary);
+  --color-panel: var(--ds-color-surface);
+  --color-ink: var(--ds-color-text);
+  --radius-panel: var(--ds-radius-panel);
+  --shadow-panel: var(--ds-shadow-panel);
+  --font-body: var(--ds-font-body);
+  --font-instrument: var(--ds-font-mono);
+}

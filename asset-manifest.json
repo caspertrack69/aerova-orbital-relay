@@ -1,0 +1,141 @@
+{
+  "assets": [
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:speaker-wave\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/speaker-wave.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:cog-6-tooth\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/cog-6-tooth.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:arrows-pointing-out\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/arrows-pointing-out.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:play\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/play.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:information-circle\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/information-circle.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:shield-check\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/shield-check.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:rocket-launch\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/rocket-launch.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:pause\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/pause.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:chevron-up\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/chevron-up.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:chevron-left\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/chevron-left.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:chevron-right\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/chevron-right.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:chevron-down\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/chevron-down.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:bolt\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/bolt.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:arrow-path\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/arrow-path.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:x-mark\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/x-mark.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "index.html",
+      "selector": "[data-icon=\"heroicons:check\"]",
+      "category": "icon",
+      "source": "heroicons@2.2.0/24/outline/check.svg",
+      "license": "MIT",
+      "substitution": null
+    },
+    {
+      "file": "src/scene.js",
+      "category": "image",
+      "source": "Original procedural geometry and textures created in code",
+      "license": "Project MIT license",
+      "substitution": "Reference imagery is not embedded; planets, spacecraft and launchpad are generated."
+    }
+  ],
+  "externalAssets": 0,
+  "fonts": "System fonts only"
+}

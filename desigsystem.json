@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "AEROVA \u2014 Orbital Relay",
+  "references": [
+    {
+      "id": "ref-01",
+      "file": "image(20261204-112810).webp",
+      "imageSize": {
+        "width": 526,
+        "height": 296
+      },
+      "cssViewport": {
+        "width": 526,
+        "height": 296
+      },
+      "viewportSource": "inferred",
+      "notes": "Orbiter with Earth limb, black starfield, fuel and nitrogen HUD."
+    },
+    {
+      "id": "ref-02",
+      "file": "image(20261204-112857).webp",
+      "imageSize": {
+        "width": 526,
+        "height": 296
+      },
+      "cssViewport": {
+        "width": 526,
+        "height": 296
+      },
+      "viewportSource": "inferred",
+      "notes": "Rocket over Moon; engine plume; edge-mounted instruments."
+    },
+    {
+      "id": "ref-03",
+      "file": "image(20261204-112835).webp",
+      "imageSize": {
+        "width": 526,
+        "height": 296
+      },
+      "cssViewport": {
+        "width": 526,
+        "height": 296
+      },
+      "viewportSource": "inferred",
+      "notes": "Vertical shuttle launch with external tank, boosters, launch tower."
+    }
+  ],
+  "tokens": {
+    "colors": {
+      "background": {
+        "value": "#050914",
+        "cssVariable": "--ds-color-background",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-void"
+      },
+      "surface": {
+        "value": "#0B1421",
+        "cssVariable": "--ds-color-surface",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-panel"
+      },
+      "text": {
+        "value": "#F3F6FA",
+        "cssVariable": "--ds-color-text",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-ink"
+      },
+      "muted": {
+        "value": "#91A3B7",
+        "cssVariable": "--ds-color-muted",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-muted"
+      },
+      "primary": {
+        "value": "#A5E879",
+        "cssVariable": "--ds-color-primary",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-lime"
+      },
+      "cyan": {
+        "value": "#5BD9ED",
+        "cssVariable": "--ds-color-cyan",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-cyan"
+      },
+      "orange": {
+        "value": "#F5A66C",
+        "cssVariable": "--ds-color-orange",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-amber"
+      },
+      "danger": {
+        "value": "#F17C78",
+        "cssVariable": "--ds-color-danger",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-danger"
+      },
+      "line": {
+        "value": "#28394B",
+        "cssVariable": "--ds-color-line",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Ref-01/02: dark space and restrained instrument accents; accessible original redesign.",
+        "tailwindTheme": "--color-line"
+      }
+    },
+    "typography": {
+      "body": {
+        "value": "Arial, Helvetica, sans-serif",
+        "cssVariable": "--ds-font-body",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "System font preserves offline self-contained output.",
+        "tailwindTheme": "--font-body"
+      },
+      "mono": {
+        "value": "ui-monospace, SFMono-Regular, Consolas, monospace",
+        "cssVariable": "--ds-font-mono",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Technical instrument labels from reference, system substitute.",
+        "tailwindTheme": "--font-instrument"
+      },
+      "base": {
+        "value": "16px",
+        "cssVariable": "--ds-text-base",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Readable original desktop UI; reference image text is much smaller."
+      },
+      "small": {
+        "value": "12px",
+        "cssVariable": "--ds-text-small",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Secondary telemetry label sizing."
+      }
+    },
+    "spacing": {
+      "unit": {
+        "value": "4px",
+        "cssVariable": "--ds-space-unit",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Consistent spacing system."
+      },
+      "panel": {
+        "value": "24px",
+        "cssVariable": "--ds-space-panel",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Expanded reference instrument spacing."
+      }
+    },
+    "radii": {
+      "panel": {
+        "value": "16px",
+        "cssVariable": "--ds-radius-panel",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Rounded HUD instrument reinterpretation.",
+        "tailwindTheme": "--radius-panel"
+      },
+      "button": {
+        "value": "9px",
+        "cssVariable": "--ds-radius-button",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Control shape based on ref-01/02."
+      }
+    },
+    "borders": {
+      "panel": {
+        "value": "1px solid #28394B",
+        "cssVariable": "--ds-border-panel",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Fine low-contrast cyan-gray instrument outlines."
+      }
+    },
+    "shadows": {
+      "panel": {
+        "value": "0 16px 48px rgb(0 0 0 / 0.22)",
+        "cssVariable": "--ds-shadow-panel",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Separates controls from planet background.",
+        "tailwindTheme": "--shadow-panel"
+      }
+    },
+    "layout": {
+      "header": {
+        "value": "84px",
+        "cssVariable": "--ds-header-height",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Original desktop command strip."
+      },
+      "edge": {
+        "value": "40px",
+        "cssVariable": "--ds-edge-space",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Readable desktop HUD margin."
+      }
+    },
+    "breakpoints": {
+      "mobile": {
+        "value": "48rem",
+        "cssVariable": "--ds-breakpoint-mobile",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Mobile adaptation not shown in supplied images."
+      },
+      "wide": {
+        "value": "80rem",
+        "cssVariable": "--ds-breakpoint-wide",
+        "source": "inferred",
+        "confidence": 0.8,
+        "evidence": "Wide cockpit layout."
+      }
+    }
+  },
+  "components": {
+    "instrument": {
+      "tokens": [
+        "colors.surface",
+        "colors.line",
+        "typography.mono"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "warning"
+      ]
+    },
+    "button": {
+      "tokens": [
+        "colors.primary",
+        "radii.button"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    "modal": {
+      "tokens": [
+        "colors.background",
+        "radii.panel",
+        "borders.panel"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ]
+    }
+  },
+  "icons": {
+    "set": "heroicons",
+    "vendor": "Tailwind Labs",
+    "style": "24/outline",
+    "version": "2.2.0",
+    "usage": "official inline SVG extracted at build time",
+    "emojiAllowed": false
+  },
+  "assumptions": [
+    "User requests a playable game based on the PRD. The single-file game requirement takes precedence over the UI kit skill default of seven separate product pages. Seven-plus game states share one HTML document.",
+    "Visual direction adapts the three references into an original orbital game; it is not a pixel-for-pixel recreation or a NASA/Space Shuttle product.",
+    "AEROVA: Signal Run canyon theme is replaced by an orbital mission following the latest user reference.",
+    "Mobile layouts, menu, results, case study and settings are inferred."
+  ]
+}

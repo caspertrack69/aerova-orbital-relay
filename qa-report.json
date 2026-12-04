@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "AEROVA: Orbital Relay",
+  "date": "2026-12-04",
+  "timezone": "Asia/Bangkok",
+  "status": "partial",
+  "artifact": {
+    "file": "index.html",
+    "bytes": 758015,
+    "sha256": "72fd5a940e88b80116ff414cc927f5fc7e153d459e034e53961c117d9ff733b8",
+    "runtimeExternalAssets": 0
+  },
+  "checks": {
+    "build": {
+      "status": "passed",
+      "evidence": "Real Tailwind CLI and esbuild completed. Root index.html and dist/index.html are byte-identical. npm run check passed at 758015 bytes."
+    },
+    "javascript": {
+      "status": "passed",
+      "evidence": "21 Node simulation tests passed with zero failures. Source modules bundle successfully. No game-origin JavaScript exception was observed in the completed Canvas flight."
+    },
+    "links": {
+      "status": "passed",
+      "evidence": "The game uses DOM actions instead of navigation. components.html links to the existing index.html. Relative documentation links and GitHub Pages workflow paths were checked locally."
+    },
+    "browser": {
+      "status": "passed",
+      "evidence": "Chrome cloud via supported browser UI: Canvas 3D renderer loaded the menu, launch, Earth orbit, lunar result, controls, settings and native dialogs. A real 75-active-second mission completed. Scope: Canvas/HTTP; WebGL and file URL limitations are separate below."
+    },
+    "interactions": {
+      "status": "passed",
+      "evidence": "Begin mission, controls, completion, score (900=4*100+500), replay reset, steering, thrust, P pause/resume, pause settings, volume, mute, reduced motion, Low/Balanced, Quit, and component catalog action/modal were exercised. Physical multitouch and audible output remain unreviewed."
+    },
+    "responsive": {
+      "status": "passed",
+      "evidence": "Responsive iframe viewports 360x640,390x844,526x296,844x390,1366x768 were inspected, plus the 1363x936 desktop page. A canvas backing-buffer resize defect was fixed with ResizeObserver. Recheck at526x296 showed matching buffer and CSS box; at1366x768 viewport,scroll size,canvas and buffer all matched."
+    },
+    "offline": {
+      "status": "blocked",
+      "evidence": "Self-contained packaging checks passed and the live DOM contained no external script/style/media elements. Direct file:// verification was blocked by the cloud browser protocol policy (HTTP/HTTPS only). Network-disabled execution was not available and is not claimed."
+    },
+    "visual": {
+      "status": "passed",
+      "evidence": "The three supplied references were inspected and adapted into shuttle/Earth, launchpad/stack, and lunar compositions. Actual Canvas screenshots were reviewed. Portrait text contrast, landscape scaling and event-label expiry were fixed. Comparison is an art-direction review, not pixel-level equivalence."
+    }
+  },
+  "pageResults": [
+    {
+      "file": "index.html",
+      "interaction": "Start, complete, replay, pause/resume and adjust game settings",
+      "status": "passed",
+      "evidence": "Actual browser UI observations and the AEROVA flight report; Canvas renderer."
+    },
+    {
+      "file": "components.html",
+      "interaction": "Initialize flight state and open/close native mission dialog",
+      "status": "passed",
+      "evidence": "Button changed to Systems ready; dialog opened and Escape returned focus."
+    }
+  ],
+  "viewports": [
+    {
+      "width": 360,
+      "height": 640,
+      "method": "same-origin responsive iframe; desktop mouse input"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "method": "same-origin responsive iframe; desktop mouse input"
+    },
+    {
+      "width": 526,
+      "height": 296,
+      "method": "same-origin responsive iframe; desktop mouse input"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "method": "same-origin responsive iframe; desktop mouse input"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "method": "same-origin responsive iframe; desktop mouse input"
+    },
+    {
+      "width": 1363,
+      "height": 936,
+      "method": "top-level Chrome cloud page"
+    }
+  ],
+  "referenceComparisons": [
+    {
+      "referenceId": "ref-01",
+      "page": "index.html",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "evidence": "Observed shuttle silhouette, engine glow, large Earth limb and peripheral resource instruments during Earth orbit.",
+      "differences": "Original procedural geometry, palette and typography. Forward arcade view instead of a copied simulation interface."
+    },
+    {
+      "referenceId": "ref-02",
+      "page": "index.html",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "evidence": "Observed cratered Moon dominating the lunar composition and vehicle with visible exhaust.",
+      "differences": "Same relay shuttle rather than a separate large rocket. Moon and craters are generated in code."
+    },
+    {
+      "referenceId": "ref-03",
+      "page": "index.html",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "evidence": "Observed shuttle, orange external tank, two boosters, tower and launchpad in the launch/countdown scene.",
+      "differences": "Stylized geometry and simplified terrain; no photographic assets or original game model used."
+    }
+  ],
+  "simulation": {
+    "command": "npm test",
+    "tests": 21,
+    "passed": 21,
+    "failed": 0,
+    "routeValidation": {
+      "simulationRatesHz": [
+        30,
+        60,
+        120
+      ],
+      "signals": 20,
+      "damage": 0,
+      "score": 2500,
+      "note": "Automated ordinary-control pilot in the pure model, not browser FPS or a human playtest."
+    }
+  },
+  "browserFlight": {
+    "renderer": "canvas-3d",
+    "completed": true,
+    "activeSeconds": 75,
+    "score": 900,
+    "collected": 4,
+    "finishBonus": 500,
+    "viewport": {
+      "width": 1363,
+      "height": 936,
+      "dpr": 1
+    },
+    "quality": "balanced",
+    "frameIntervals": {
+      "samples": 4473,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "scope": "Application requestAnimationFrame intervals from one cloud browser run; no universal FPS claim."
+    },
+    "audioContextState": "running",
+    "completedRunsObserved": 2,
+    "finalBuildRepeat": {
+      "activeSeconds": 75,
+      "score": 900,
+      "collected": 4,
+      "finishBonus": 500,
+      "frameIntervalSamples": 4466,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "renderer": "canvas-3d",
+      "viewport": "1363x936 DPR1",
+      "quality": "balanced"
+    },
+    "finalBuildApplicationErrorsObserved": 0,
+    "consoleScope": "Game-origin error/warning entries after the final build loaded; unrelated browser extension metadata errors excluded."
+  },
+  "knownDifferences": [
+    "Single playable HTML supersedes the skill default of seven product pages. A separate component catalog is a development aid.",
+    "PRD canyon lane switching was adapted to an orbital x/y flight course in response to the newer user references.",
+    "Canvas compatibility rendering and WebGL use the same simulation but different graphics pipelines.",
+    "The planet surface is stylized and procedural, not photographic."
+  ],
+  "limitations": [
+    "The cloud browser has no WebGL context; the primary Three.js GPU renderer has not been visually or performance-validated here.",
+    "Direct file URL and network-disabled browser runs were not verified.",
+    "No physical iOS/Android multitouch test or speaker/headphone listening review was performed.",
+    "Pointer controls were visible in the small iframe; an attempted native long press encountered an auto-pause dialog, so physical touch hold behavior is not marked verified.",
+    "Cross-browser Safari/Firefox, GPU context restore, blocked localStorage and fullscreen behavior were not exercised in the live browser.",
+    "The configured GitHub workflow has not run on a remote repository; publication is performed by the owner."
+  ],
+  "packaging": {
+    "method": "Adapted single-game source package; preserves .github workflow and .gitignore.",
+    "originalReferenceImagesIncluded": false,
+    "internalQaScreenshotsIncluded": false,
+    "excludes": [
+      "node_modules",
+      ".git",
+      ".openai",
+      "archives",
+      "environment files",
+      "internal captures"
+    ]
+  }
+}
