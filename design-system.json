@@ -239,39 +239,16 @@
   },
   "components": {
     "instrument": {
-      "tokens": [
-        "colors.surface",
-        "colors.line",
-        "typography.mono"
-      ],
-      "states": [
-        "idle",
-        "active",
-        "warning"
-      ]
+      "tokens": ["colors.surface", "colors.line", "typography.mono"],
+      "states": ["idle", "active", "warning"]
     },
     "button": {
-      "tokens": [
-        "colors.primary",
-        "radii.button"
-      ],
-      "states": [
-        "default",
-        "hover",
-        "focus-visible",
-        "disabled"
-      ]
+      "tokens": ["colors.primary", "radii.button"],
+      "states": ["default", "hover", "focus-visible", "disabled"]
     },
     "modal": {
-      "tokens": [
-        "colors.background",
-        "radii.panel",
-        "borders.panel"
-      ],
-      "states": [
-        "open",
-        "closed"
-      ]
+      "tokens": ["colors.background", "radii.panel", "borders.panel"],
+      "states": ["open", "closed"]
     }
   },
   "icons": {

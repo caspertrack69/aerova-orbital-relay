@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AEROVA — Interface components</title>
+    <style>
+      {{CSS}}
+      {{CATALOG_CSS}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>AEROVA / DESIGN SYSTEM</p>
+      <h1>Flight interface components</h1>
+      <p
+        >Components used by the single-file game. Edit design-system.json and rebuild to update
+        tokens.</p
+      >
+      <section>
+        <h2>Action and focus states</h2>
+        <div class="samples">
+          <button class="button button-primary" data-catalog-action="initialize"
+            >Initialize flight</button
+          >
+          <button class="button button-secondary" data-catalog-action="open"
+            >Open mission dialog</button
+          >
+        </div>
+      </section>
+      <section>
+        <h2>Instrument colors</h2>
+        <div class="samples">
+          <span class="rounded-panel bg-lime px-6 py-4 text-void">Action</span>
+          <span class="rounded-panel bg-cyan px-6 py-4 text-void">Signal</span>
+          <span class="rounded-panel bg-amber px-6 py-4 text-void">Propellant</span>
+          <span class="rounded-panel bg-danger px-6 py-4 text-void">Impact</span>
+        </div>
+      </section>
+      <section>
+        <h2>Official Heroicons</h2>
+        <div class="samples">{{ICON_SAMPLES}}</div>
+      </section>
+      <section>
+        <h2>Return to the flight</h2>
+        <a href="index.html" class="button button-primary">Open AEROVA</a>
+      </section>
+      <dialog id="component-dialog" class="mission-dialog">
+        <h2>Mission dialog</h2>
+        <p>Native modal focus containment. Press Escape or close.</p>
+        <button class="button button-primary" data-catalog-action="close">Close</button>
+      </dialog>
+    </main>
+    <script>
+      {{SCRIPT}}
+    </script>
+  </body>
+</html>

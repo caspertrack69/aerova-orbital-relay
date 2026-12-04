@@ -1,27 +1,39 @@
 {
   "name": "aerova-orbital-relay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "A self-contained 3D orbital arcade game — original code-generated visuals and procedural audio.",
+  "description": "A self-contained 3D orbital arcade game \u2014 original code-generated visuals and procedural audio.",
   "type": "module",
   "scripts": {
     "tokens": "node tools/generate-tokens.cjs",
+    "dev": "node tools/dev-server.mjs",
     "build": "node tools/build.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check": "node tools/check-artifact.mjs",
-    "dev": "node tools/dev-server.mjs"
+    "verify": "npm run lint && npm run format:check && npm test && npm run build && npm run check",
+    "package": "npm run verify && node tools/package.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@tailwindcss/cli": "4.3.5",
     "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
     "heroicons": "2.2.0",
+    "jszip": "3.10.2",
+    "parse5": "8.1.1",
+    "prettier": "3.10.2",
     "tailwindcss": "4.3.5"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.13.0 || >=24.0.0"
   },
   "license": "MIT"
 }

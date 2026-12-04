@@ -1,5 +1,7 @@
 # Log iterasi — AEROVA: Orbital Relay
 
+> Bagian awal dokumen mencatat versi 1.0.0. Entri refactor 1.1.0 di bagian akhir menjelaskan perubahan setelah UI disetujui. Path source lama pada entri awal merupakan catatan historis.
+
 Tanggal: **4 Desember 2026**. Log ini mencatat kejadian aktual yang dilaporkan atau diperiksa pada sesi implementasi. Urutan adalah urutan pekerjaan, bukan timestamp yang dikarang. Ringkasan arahan bukan kutipan verbatim kecuali dinyatakan demikian.
 
 **Pembagian peran:** pengguna memberi tujuan portofolio dan referensi visual; agent menerjemahkannya menjadi source, melakukan pemeriksaan internal, dan memperbaiki kegagalan. Tes otomatis serta evaluasi agent tidak disebut sebagai playtest atau keputusan review manusia.
@@ -120,3 +122,15 @@ Tambahkan hanya observasi nyata dengan urutan **masalah → arahan/hipotesis →
 **Percobaan:** membuka salinan HTML mandiri melalui file URL pada browser cloud.
 
 **Hasil:** kebijakan protokol hanya mengizinkan HTTP/HTTPS sehingga navigasi ditolak sebelum file dapat diuji. Tidak ada bypass yang dicoba. Pemeriksaan artefak dan DOM menunjukkan tanpa resource script/style/media eksternal, tetapi hal ini tidak disebut sebagai uji offline nyata. QA tetap partial dan keterbatasan dicatat di README serta qa-report.json.
+
+## Refactor 1.1.0 — kualitas source setelah persetujuan UI
+
+**Arahan pengguna:** UI sudah sesuai; ZIP perlu memiliki kode yang mengikuti praktik pengembangan yang lebih baik.
+
+**Temuan:** entry aplikasi mencampur state, DOM, input, storage, scheduling, dan audio. Lifecycle belum menjadi kontrak yang dapat diuji secara terisolasi. Build belum memiliki lint/format gate, parser HTML menemukan duplikasi atribut SVG, dan input waktu tidak valid dapat merusak simulasi.
+
+**Perubahan:** menangkap baseline sebelum mengedit; memisahkan domain, session, composition root, view, input, persistence, audio, serta renderer; menambahkan kepemilikan resource dan rollback startup; menjaga CSS serta shell melalui fixture; menambah tes kegagalan dan async race yang konkret. Build dan packager memeriksa hasil akhir serta mempertahankan distribusi satu HTML.
+
+**Bukti:** fixture `simulation-v1.json`, `audio-v1.json`, `ui-v1.json`, tes dalam `tests/`, audit pada `docs/code-quality-audit.md`, dan status aktual `qa-report.json`. Perbandingan numeric renderer dilakukan pada delapan state representatif per renderer; hal ini tidak dianggap sebagai render test GPU.
+
+**Keputusan:** mempertahankan game/UI, tidak menambah mekanik atau mengubah course. Refactor memperbaiki pemisahan tanggung jawab, lifecycle, input aksesibel, dan kualitas release. Batas browser/GPU/perangkat fisik tetap dilaporkan secara eksplisit.

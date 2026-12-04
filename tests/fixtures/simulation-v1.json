@@ -1,0 +1,1175 @@
+{
+  "provenance": "Captured from the delivered orbital-relay-v1 simulation before the professional source refactor. Change only when intentionally changing courseVersion/gameplay.",
+  "course": [
+    {
+      "id": "signal-1",
+      "kind": "gate",
+      "at": 12,
+      "x": 0,
+      "y": 0,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-2",
+      "kind": "gate",
+      "at": 15.15,
+      "x": 0.56,
+      "y": 0.32,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-1",
+      "kind": "rock",
+      "at": 16.725,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-3",
+      "kind": "gate",
+      "at": 18.3,
+      "x": -0.52,
+      "y": 0.18,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-2",
+      "kind": "rock",
+      "at": 19.875,
+      "x": 0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-4",
+      "kind": "gate",
+      "at": 21.45,
+      "x": 0,
+      "y": -0.42,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-3",
+      "kind": "rock",
+      "at": 23.025,
+      "x": -0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-3-b",
+      "kind": "rock",
+      "at": 23.474999999999998,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-5",
+      "kind": "gate",
+      "at": 24.6,
+      "x": 0.64,
+      "y": 0.4,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-4",
+      "kind": "rock",
+      "at": 26.175,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-6",
+      "kind": "gate",
+      "at": 27.75,
+      "x": -0.26,
+      "y": 0.16,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-5",
+      "kind": "rock",
+      "at": 29.325,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-7",
+      "kind": "gate",
+      "at": 30.9,
+      "x": -0.65,
+      "y": -0.3,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-6",
+      "kind": "rock",
+      "at": 32.474999999999994,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-6-b",
+      "kind": "rock",
+      "at": 32.925,
+      "x": -0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-8",
+      "kind": "gate",
+      "at": 34.05,
+      "x": 0.3,
+      "y": 0.42,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-7",
+      "kind": "rock",
+      "at": 35.625,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-9",
+      "kind": "gate",
+      "at": 37.2,
+      "x": 0.62,
+      "y": -0.22,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-8",
+      "kind": "rock",
+      "at": 38.775,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-10",
+      "kind": "gate",
+      "at": 40.349999999999994,
+      "x": -0.52,
+      "y": 0.38,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-9",
+      "kind": "rock",
+      "at": 41.925,
+      "x": 0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-9-b",
+      "kind": "rock",
+      "at": 42.375,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-11",
+      "kind": "gate",
+      "at": 43.5,
+      "x": 0,
+      "y": -0.38,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-10",
+      "kind": "rock",
+      "at": 45.075,
+      "x": -0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-12",
+      "kind": "gate",
+      "at": 46.65,
+      "x": 0.6,
+      "y": 0.25,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-11",
+      "kind": "rock",
+      "at": 48.224999999999994,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-13",
+      "kind": "gate",
+      "at": 49.8,
+      "x": -0.58,
+      "y": -0.15,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-12",
+      "kind": "rock",
+      "at": 51.375,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-12-b",
+      "kind": "rock",
+      "at": 51.825,
+      "x": 0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-14",
+      "kind": "gate",
+      "at": 52.949999999999996,
+      "x": 0.22,
+      "y": 0.46,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-13",
+      "kind": "rock",
+      "at": 54.525,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-15",
+      "kind": "gate",
+      "at": 56.1,
+      "x": 0.63,
+      "y": -0.3,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-14",
+      "kind": "rock",
+      "at": 57.675,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-16",
+      "kind": "gate",
+      "at": 59.25,
+      "x": -0.5,
+      "y": 0.28,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-15",
+      "kind": "rock",
+      "at": 60.825,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-15-b",
+      "kind": "rock",
+      "at": 61.275000000000006,
+      "x": 0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-17",
+      "kind": "gate",
+      "at": 62.4,
+      "x": 0,
+      "y": 0.05,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-16",
+      "kind": "rock",
+      "at": 63.974999999999994,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-18",
+      "kind": "gate",
+      "at": 65.55,
+      "x": 0.52,
+      "y": -0.32,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-17",
+      "kind": "rock",
+      "at": 67.125,
+      "x": -0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-19",
+      "kind": "gate",
+      "at": 68.69999999999999,
+      "x": -0.45,
+      "y": 0.3,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-18",
+      "kind": "rock",
+      "at": 70.35,
+      "x": 0.9,
+      "y": 0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "debris-18-b",
+      "kind": "rock",
+      "at": 70.8,
+      "x": 0.9,
+      "y": -0.62,
+      "resolved": false,
+      "z": -200
+    },
+    {
+      "id": "signal-20",
+      "kind": "gate",
+      "at": 72,
+      "x": 0,
+      "y": 0,
+      "resolved": false,
+      "z": -200
+    }
+  ],
+  "scenarios": {
+    "idle": {
+      "frames": 4501,
+      "checkpoints": [
+        {
+          "frame": 1,
+          "elapsed": 0.016666666666666666,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 99.992,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 480,
+          "elapsed": 7.999999999999977,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.16000000000213,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 481,
+          "elapsed": 8.016666666666644,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.15200000000213,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 720,
+          "elapsed": 12.000000000000176,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 97.24000000000319,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 1800,
+          "elapsed": 29.999999999999577,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 88.60000000000798,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 5,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 2580,
+          "elapsed": 42.99999999999884,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 82.36000000001144,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 9,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 2581,
+          "elapsed": 43.01666666666551,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 82.35200000001144,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 9,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "lunar",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 4320,
+          "elapsed": 71.9999999999972,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 74.44000000001915,
+          "rcs": 100,
+          "score": 300,
+          "collected": 3,
+          "missed": 16,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "lunar",
+          "outcome": null,
+          "bonus": 0
+        }
+      ],
+      "events": [
+        {
+          "frame": 481,
+          "type": "phase",
+          "phase": "orbit"
+        },
+        {
+          "frame": 720,
+          "type": "pickup",
+          "x": 0,
+          "y": 0,
+          "score": 100
+        },
+        {
+          "frame": 909,
+          "type": "miss"
+        },
+        {
+          "frame": 1098,
+          "type": "miss"
+        },
+        {
+          "frame": 1287,
+          "type": "miss"
+        },
+        {
+          "frame": 1477,
+          "type": "miss"
+        },
+        {
+          "frame": 1666,
+          "type": "miss"
+        },
+        {
+          "frame": 1855,
+          "type": "miss"
+        },
+        {
+          "frame": 2044,
+          "type": "miss"
+        },
+        {
+          "frame": 2233,
+          "type": "miss"
+        },
+        {
+          "frame": 2422,
+          "type": "miss"
+        },
+        {
+          "frame": 2581,
+          "type": "phase",
+          "phase": "lunar"
+        },
+        {
+          "frame": 2611,
+          "type": "pickup",
+          "x": 0,
+          "y": -0.38,
+          "score": 200
+        },
+        {
+          "frame": 2800,
+          "type": "miss"
+        },
+        {
+          "frame": 2989,
+          "type": "miss"
+        },
+        {
+          "frame": 3178,
+          "type": "miss"
+        },
+        {
+          "frame": 3367,
+          "type": "miss"
+        },
+        {
+          "frame": 3556,
+          "type": "miss"
+        },
+        {
+          "frame": 3745,
+          "type": "pickup",
+          "x": 0,
+          "y": 0.05,
+          "score": 300
+        },
+        {
+          "frame": 3934,
+          "type": "miss"
+        },
+        {
+          "frame": 4123,
+          "type": "miss"
+        },
+        {
+          "frame": 4321,
+          "type": "pickup",
+          "x": 0,
+          "y": 0,
+          "score": 400
+        },
+        {
+          "frame": 4501,
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "elapsed": 75,
+        "x": 0,
+        "y": 0,
+        "vx": 0,
+        "vy": 0,
+        "shield": 3,
+        "fuel": 75.99200000001996,
+        "rcs": 100,
+        "score": 900,
+        "collected": 4,
+        "missed": 16,
+        "invulnerableUntil": 0,
+        "hitFlash": 0,
+        "boost": false,
+        "phase": "lunar",
+        "outcome": "completed",
+        "bonus": 500
+      },
+      "result": {
+        "outcome": "completed",
+        "score": 900,
+        "collected": 4,
+        "missed": 16,
+        "bonus": 500,
+        "elapsed": 75,
+        "shield": 3,
+        "courseVersion": "orbital-relay-v1"
+      },
+      "resolved": [
+        "signal-1",
+        "signal-2",
+        "debris-1",
+        "signal-3",
+        "debris-2",
+        "signal-4",
+        "debris-3",
+        "debris-3-b",
+        "signal-5",
+        "debris-4",
+        "signal-6",
+        "debris-5",
+        "signal-7",
+        "debris-6",
+        "debris-6-b",
+        "signal-8",
+        "debris-7",
+        "signal-9",
+        "debris-8",
+        "signal-10",
+        "debris-9",
+        "debris-9-b",
+        "signal-11",
+        "debris-10",
+        "signal-12",
+        "debris-11",
+        "signal-13",
+        "debris-12",
+        "debris-12-b",
+        "signal-14",
+        "debris-13",
+        "signal-15",
+        "debris-14",
+        "signal-16",
+        "debris-15",
+        "debris-15-b",
+        "signal-17",
+        "debris-16",
+        "signal-18",
+        "debris-17",
+        "signal-19",
+        "debris-18",
+        "debris-18-b",
+        "signal-20"
+      ]
+    },
+    "steerAndCoast": {
+      "frames": 2138,
+      "checkpoints": [
+        {
+          "frame": 1,
+          "elapsed": 0.016666666666666666,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 99.992,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 480,
+          "elapsed": 7.999999999999977,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.16000000000213,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 481,
+          "elapsed": 8.016666666666644,
+          "x": -0.004335634034650382,
+          "y": 0,
+          "vx": -0.2601380420790229,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.15200000000213,
+          "rcs": 99.98583333333333,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 720,
+          "elapsed": 12.000000000000176,
+          "x": -0.1831643659653496,
+          "y": -0.88,
+          "vx": 0.2601380420790229,
+          "vy": -7.981749544463907e-8,
+          "shield": 3,
+          "fuel": 94.24000000000319,
+          "rcs": 99.24416666666677,
+          "score": 0,
+          "collected": 0,
+          "missed": 1,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 1800,
+          "elapsed": 29.999999999999577,
+          "x": 0.9934098362673314,
+          "y": 0.88,
+          "vx": -0.39540982396011487,
+          "vy": 7.505688105535752e-10,
+          "shield": 2,
+          "fuel": 77.49966666667464,
+          "rcs": 95.82750000000094,
+          "score": 0,
+          "collected": 0,
+          "missed": 6,
+          "invulnerableUntil": 24.48333333333328,
+          "hitFlash": 0,
+          "boost": true,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        }
+      ],
+      "events": [
+        {
+          "frame": 481,
+          "type": "phase",
+          "phase": "orbit"
+        },
+        {
+          "frame": 720,
+          "type": "miss"
+        },
+        {
+          "frame": 909,
+          "type": "miss"
+        },
+        {
+          "frame": 1098,
+          "type": "miss"
+        },
+        {
+          "frame": 1287,
+          "type": "miss"
+        },
+        {
+          "frame": 1409,
+          "type": "damage",
+          "x": -1,
+          "y": -0.88,
+          "shield": 2
+        },
+        {
+          "frame": 1477,
+          "type": "miss"
+        },
+        {
+          "frame": 1666,
+          "type": "miss"
+        },
+        {
+          "frame": 1855,
+          "type": "miss"
+        },
+        {
+          "frame": 1976,
+          "type": "damage",
+          "x": -1,
+          "y": 0.88,
+          "shield": 1
+        },
+        {
+          "frame": 2044,
+          "type": "miss"
+        },
+        {
+          "frame": 2138,
+          "type": "damage",
+          "x": -1,
+          "y": -0.88,
+          "shield": 0
+        },
+        {
+          "frame": 2138,
+          "type": "fail",
+          "reason": "shield"
+        }
+      ],
+      "final": {
+        "elapsed": 35.633333333332594,
+        "x": -1,
+        "y": -0.88,
+        "vx": -8.275913955106911e-22,
+        "vy": -0.000013535566490473745,
+        "shield": 0,
+        "fuel": 61.782666666676135,
+        "rcs": 93.59666666666764,
+        "score": 0,
+        "collected": 0,
+        "missed": 8,
+        "invulnerableUntil": 36.633333333332594,
+        "hitFlash": 1,
+        "boost": false,
+        "phase": "orbit",
+        "outcome": "shield",
+        "bonus": 0
+      },
+      "result": {
+        "outcome": "shield",
+        "score": 0,
+        "collected": 0,
+        "missed": 8,
+        "bonus": 0,
+        "elapsed": 35.633333333332594,
+        "shield": 0,
+        "courseVersion": "orbital-relay-v1"
+      },
+      "resolved": [
+        "signal-1",
+        "signal-2",
+        "debris-1",
+        "signal-3",
+        "debris-2",
+        "signal-4",
+        "debris-3",
+        "debris-3-b",
+        "signal-5",
+        "debris-4",
+        "signal-6",
+        "debris-5",
+        "signal-7",
+        "debris-6",
+        "debris-6-b",
+        "signal-8",
+        "debris-7"
+      ]
+    },
+    "sustainedBoost": {
+      "frames": 2400,
+      "checkpoints": [
+        {
+          "frame": 1,
+          "elapsed": 0.016666666666666666,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 99.992,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 480,
+          "elapsed": 7.999999999999977,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.16000000000213,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": false,
+          "phase": "launch",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 481,
+          "elapsed": 8.016666666666644,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 96.10833333333547,
+          "rcs": 100,
+          "score": 0,
+          "collected": 0,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": true,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 720,
+          "elapsed": 12.000000000000176,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 86.76000000000317,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 0,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": true,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        },
+        {
+          "frame": 1800,
+          "elapsed": 29.999999999999577,
+          "x": 0,
+          "y": 0,
+          "vx": 0,
+          "vy": 0,
+          "shield": 3,
+          "fuel": 30.960000000003408,
+          "rcs": 100,
+          "score": 100,
+          "collected": 1,
+          "missed": 5,
+          "invulnerableUntil": 0,
+          "hitFlash": 0,
+          "boost": true,
+          "phase": "orbit",
+          "outcome": null,
+          "bonus": 0
+        }
+      ],
+      "events": [
+        {
+          "frame": 481,
+          "type": "phase",
+          "phase": "orbit"
+        },
+        {
+          "frame": 720,
+          "type": "pickup",
+          "x": 0,
+          "y": 0,
+          "score": 100
+        },
+        {
+          "frame": 909,
+          "type": "miss"
+        },
+        {
+          "frame": 1098,
+          "type": "miss"
+        },
+        {
+          "frame": 1287,
+          "type": "miss"
+        },
+        {
+          "frame": 1477,
+          "type": "miss"
+        },
+        {
+          "frame": 1666,
+          "type": "miss"
+        },
+        {
+          "frame": 1855,
+          "type": "miss"
+        },
+        {
+          "frame": 2044,
+          "type": "miss"
+        },
+        {
+          "frame": 2233,
+          "type": "miss"
+        },
+        {
+          "frame": 2400,
+          "type": "fail",
+          "reason": "fuel"
+        }
+      ],
+      "final": {
+        "elapsed": 39.99999999999901,
+        "x": 0,
+        "y": 0,
+        "vx": 0,
+        "vy": 0,
+        "shield": 3,
+        "fuel": 0,
+        "rcs": 100,
+        "score": 100,
+        "collected": 1,
+        "missed": 8,
+        "invulnerableUntil": 0,
+        "hitFlash": 0,
+        "boost": true,
+        "phase": "orbit",
+        "outcome": "fuel",
+        "bonus": 0
+      },
+      "result": {
+        "outcome": "fuel",
+        "score": 100,
+        "collected": 1,
+        "missed": 8,
+        "bonus": 0,
+        "elapsed": 39.99999999999901,
+        "shield": 3,
+        "courseVersion": "orbital-relay-v1"
+      },
+      "resolved": [
+        "signal-1",
+        "signal-2",
+        "debris-1",
+        "signal-3",
+        "debris-2",
+        "signal-4",
+        "debris-3",
+        "debris-3-b",
+        "signal-5",
+        "debris-4",
+        "signal-6",
+        "debris-5",
+        "signal-7",
+        "debris-6",
+        "debris-6-b",
+        "signal-8",
+        "debris-7",
+        "signal-9",
+        "debris-8"
+      ]
+    }
+  }
+}

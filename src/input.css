@@ -1,7 +1,12 @@
-@import "tailwindcss" source(none);
-@import "./tokens.css";
-@import "./ui.css";
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+@import './ui.css';
 @source "./shell.html";
 @source "./main.js";
+@source "./ui";
+@source "../tools/templates/components.html";
 @source inline("rounded-panel bg-lime bg-cyan bg-amber bg-danger px-6 py-4 text-void");
-@theme { --breakpoint-md: 48rem; --breakpoint-xl: 80rem; }
+@theme {
+  --breakpoint-md: 48rem;
+  --breakpoint-xl: 80rem;
+}

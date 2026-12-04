@@ -1,0 +1,49 @@
+html,
+body {
+  overflow: auto !important;
+  height: auto !important;
+}
+
+body {
+  padding: 40px;
+  background: #050914;
+  color: #f3f6fa;
+  font: 16px Arial;
+}
+
+main {
+  max-width: 960px;
+  margin: auto;
+}
+
+section {
+  margin: 32px 0;
+  padding: 24px;
+  border: 1px solid #28394b;
+  border-radius: 16px;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+button,
+a {
+  margin-right: 12px;
+}
+
+p {
+  margin: 12px 0;
+  color: #91a3b7;
+}
+
+.samples {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}

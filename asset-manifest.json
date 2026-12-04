@@ -129,11 +129,11 @@
       "substitution": null
     },
     {
-      "file": "src/scene.js",
-      "category": "image",
-      "source": "Original procedural geometry and textures created in code",
+      "file": "src/rendering/webgl-renderer.js",
+      "category": "procedural-graphics",
+      "source": "Original procedural geometry and textures in the WebGL and Canvas renderers",
       "license": "Project MIT license",
-      "substitution": "Reference imagery is not embedded; planets, spacecraft and launchpad are generated."
+      "substitution": "Reference images are not embedded. Planet surfaces, spacecraft and launchpad are generated in code."
     }
   ],
   "externalAssets": 0,

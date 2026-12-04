@@ -1,0 +1,840 @@
+{
+  "provenance": "Captured from the delivered v1 AudioEngine before refactoring, with an isolated fake audio graph at currentTime=10 and sampleRate=8000. These are synthesis command contracts, not audible-quality evidence.",
+  "noise": [
+    0.06021767109632492, -0.009251640178263187, 0.281006395816803, 0.03801385313272476,
+    0.2526452839374542, -0.05325734242796898, 0.05933159217238426, 0.2669508457183838,
+    0.4111124277114868, -0.017136240378022194, 0.2892880439758301, 0.0005701100453734398,
+    -0.1433487981557846, 0.03832881897687912, -0.005322976969182491, 0.1365422159433365,
+    0.0945429652929306, 0.28180453181266785, -0.12151972204446793, -0.29222315549850464,
+    0.3014693260192871, 0.4438320994377136, -0.17510804533958435, -0.026796093210577965
+  ],
+  "cues": [
+    {
+      "name": "ui",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [650, 10]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [510, 10.075]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.11, 10.01125]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.075]
+            }
+          ],
+          "bus": "ui",
+          "starts": [10],
+          "stops": [10.1]
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [440, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.18, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.15]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.175]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [880, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.04, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.1]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.125]
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "voices": [
+        {
+          "kind": "bufferSource",
+          "type": null,
+          "frequency": [],
+          "filter": {
+            "type": "lowpass",
+            "q": 0.65,
+            "frequency": [
+              {
+                "method": "setValueAtTime",
+                "args": [1800, 10]
+              },
+              {
+                "method": "exponentialRampToValueAtTime",
+                "args": [300, 11.1]
+              }
+            ]
+          },
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.48, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 11.1]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [11.125]
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [65, 10]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [128, 10.85]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.2, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.85]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.875]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [659.25, 10.08]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [987.77, 10.43]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.08]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.09, 10.092]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.43]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.08],
+          "stops": [10.455]
+        }
+      ]
+    },
+    {
+      "name": "pickup",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [659.25, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.19, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.16]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.185]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [987.77, 10.055]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.055]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.14, 10.067]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.305]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.055],
+          "stops": [10.33]
+        }
+      ]
+    },
+    {
+      "name": "pickup",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [739.981755, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.19, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.16]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.185]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [1108.7323142, 10.055]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.055]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.14, 10.067]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.305]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.055],
+          "stops": [10.33]
+        }
+      ]
+    },
+    {
+      "name": "pickup",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [830.60226, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.19, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.16]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.185]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [1244.5111783999998, 10.055]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.055]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.14, 10.067]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.305]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.055],
+          "stops": [10.33]
+        }
+      ]
+    },
+    {
+      "name": "damage",
+      "voices": [
+        {
+          "kind": "bufferSource",
+          "type": null,
+          "frequency": [],
+          "filter": {
+            "type": "bandpass",
+            "q": 0.65,
+            "frequency": [
+              {
+                "method": "setValueAtTime",
+                "args": [780, 10]
+              },
+              {
+                "method": "exponentialRampToValueAtTime",
+                "args": [180, 10.28]
+              }
+            ]
+          },
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.46, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.28]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.305]
+        },
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [145, 10]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [48, 10.3]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.3, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.3]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.325000000000001]
+        }
+      ]
+    },
+    {
+      "name": "warning",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [349.23, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.13, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.13]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.155000000000001]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [261.63, 10.16]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.16]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.12, 10.172]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.34]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.16],
+          "stops": [10.365]
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [329.63, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.14, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.82]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.845]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [493.88, 10.09]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.09]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.13, 10.102]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.84]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.09],
+          "stops": [10.865]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [659.25, 10.18]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.18]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.14, 10.192]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 11.02]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.18],
+          "stops": [11.045]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [987.77, 10.29]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.29]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.1, 10.302]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 11.04]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.29],
+          "stops": [11.065]
+        }
+      ]
+    },
+    {
+      "name": "fail",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "triangle",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [293.66, 10]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [261.63, 10.26]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.17, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.26]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.285]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [220, 10.2]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.2]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.15, 10.212]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.5]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.2],
+          "stops": [10.525]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [146.83, 10.4]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.4]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.13, 10.412]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.88]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.4],
+          "stops": [10.905000000000001]
+        }
+      ]
+    },
+    {
+      "name": "phase",
+      "voices": [
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [523.25, 10]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.12, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.3]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.325000000000001]
+        },
+        {
+          "kind": "oscillator",
+          "type": "sine",
+          "frequency": [
+            {
+              "method": "setValueAtTime",
+              "args": [783.99, 10.12]
+            }
+          ],
+          "filter": null,
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10.12]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.11, 10.132]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.54]
+            }
+          ],
+          "bus": "game",
+          "starts": [10.12],
+          "stops": [10.565]
+        },
+        {
+          "kind": "bufferSource",
+          "type": null,
+          "frequency": [],
+          "filter": {
+            "type": "bandpass",
+            "q": 0.65,
+            "frequency": [
+              {
+                "method": "setValueAtTime",
+                "args": [1600, 10]
+              },
+              {
+                "method": "exponentialRampToValueAtTime",
+                "args": [3800, 10.36]
+              }
+            ]
+          },
+          "envelope": [
+            {
+              "method": "setValueAtTime",
+              "args": [0.0001, 10]
+            },
+            {
+              "method": "linearRampToValueAtTime",
+              "args": [0.07, 10.012]
+            },
+            {
+              "method": "exponentialRampToValueAtTime",
+              "args": [0.0001, 10.36]
+            }
+          ],
+          "bus": "game",
+          "starts": [10],
+          "stops": [10.385]
+        }
+      ]
+    }
+  ]
+}

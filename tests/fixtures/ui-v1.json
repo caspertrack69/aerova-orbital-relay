@@ -1,0 +1,8 @@
+{
+  "source": "Approved AEROVA Orbital Relay v1.0.0 delivered on 2026-12-04; captured before the professional source refactor.",
+  "shellSha256": "ad31cfdfe9dad6a7e340c002108feb353111202fd4156e78d35b4643c56e40e4",
+  "stylesSha256": "6d73e5129054233e83cf3ba314e34b83a516ac37b8f9379184b25fd12ed00846",
+  "designSystemSha256": "762f843dfc1614878c764d400c42c705668bee6511804fe30685cb03ed50fb4b",
+  "scope": "Semantic markup and CSS source contract; not a GPU pixel-diff or a numerical visual-fidelity score.",
+  "normalization": "HTML parsed with scripting disabled to compare noscript elements; CSS formatted with blank separator lines removed. Fingerprints derived from the untouched pre-refactor source, then independently compared to the refactored source."
+}

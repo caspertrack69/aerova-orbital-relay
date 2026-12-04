@@ -1,4 +1,6 @@
-# Catatan implementasi — AEROVA: Orbital Relay
+# Catatan implementasi awal — AEROVA: Orbital Relay 1.0.0
+
+> Dokumen ini merekam implementasi dan pengujian **versi 1.0.0 sebelum refactor**. Nama modul dan angka build di bawah bersifat historis. Arsitektur 1.1.0 ada pada [architecture.md](architecture.md), perubahan source pada [code-quality-audit.md](code-quality-audit.md), dan hasil build terbaru pada [qa-report.json](../qa-report.json).
 
 Tanggal catatan: **4 Desember 2026**. Catatan ini menjelaskan source yang diperiksa dan keputusan implementasi, bukan laporan kelulusan seluruh QA.
 
@@ -10,22 +12,22 @@ Tidak ada ekstraksi model, tekstur planet, logo, atau suara dari gambar referens
 
 ## 2. Pemetaan terhadap PRD awal
 
-| Keputusan awal | Status | Implementasi dan alasan |
-|---|---|---|
-| Karya portofolio game yang playable | Dipertahankan | Menu langsung menuju permainan; About tidak menghalangi Play |
-| Satu HTML, tanpa backend atau runtime asset download | Dipertahankan | CSS, bundle, SVG, serta notice ditanam saat build |
-| Durasi 75 detik aktif | Dipertahankan | Countdown dan pause terpisah dari simulation clock |
-| Tiga shield, cincin 100 poin, finish bonus 500 | Dipertahankan | 20 cincin; maksimum 2.500 poin; bonus hanya sekali |
-| Course tetap dan best score terpisah per versi | Dipertahankan | `orbital-relay-v1`; positions dan encounter deterministik |
-| Collision kontinu, masa kebal, snapshot terminal | Dipertahankan | Swept collision debris, satu detik invulnerability, hasil immutable |
-| Audio dibuat melalui kode | Dipertahankan | Oscillator, noise buffer, filter, envelope, dan engine loop |
-| Keyboard/touch, pause, settings, reduced motion | Dipertahankan | DOM semantik dan dialog native di atas canvas |
-| Hovercraft canyon tiga lajur | Diubah oleh referensi terbaru | Wahana orbital; launchpad, Bumi, dan Bulan menjadi visual utama |
-| Satu press memindahkan satu lane | Diubah | Input arah kontinu pada bidang x/y, dengan acceleration/damping dan batas posisi |
-| Tidak ada thrust/fuel | Diubah untuk adaptasi orbital | Thrust memakai fuel; steering memakai RCS; cincin mengisi keduanya |
-| Semua waktu merupakan fase menghindar | Diubah | Delapan detik awal adalah automatic launch; kontrol aktif sesudahnya |
-| WebGL-only dengan layar unsupported | Diperluas | WebGL 2 tetap renderer utama; Canvas projected 3D menjadi fallback yang telah menjalankan misi lengkap di preview cloud |
-| Rubrik internal ≥85/100 | Belum dinilai | Tidak ada skor review manusia atau angka kualitas yang dibuat untuk mengisi target |
+| Keputusan awal                                       | Status                        | Implementasi dan alasan                                                                                                 |
+| ---------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Karya portofolio game yang playable                  | Dipertahankan                 | Menu langsung menuju permainan; About tidak menghalangi Play                                                            |
+| Satu HTML, tanpa backend atau runtime asset download | Dipertahankan                 | CSS, bundle, SVG, serta notice ditanam saat build                                                                       |
+| Durasi 75 detik aktif                                | Dipertahankan                 | Countdown dan pause terpisah dari simulation clock                                                                      |
+| Tiga shield, cincin 100 poin, finish bonus 500       | Dipertahankan                 | 20 cincin; maksimum 2.500 poin; bonus hanya sekali                                                                      |
+| Course tetap dan best score terpisah per versi       | Dipertahankan                 | `orbital-relay-v1`; positions dan encounter deterministik                                                               |
+| Collision kontinu, masa kebal, snapshot terminal     | Dipertahankan                 | Swept collision debris, satu detik invulnerability, hasil immutable                                                     |
+| Audio dibuat melalui kode                            | Dipertahankan                 | Oscillator, noise buffer, filter, envelope, dan engine loop                                                             |
+| Keyboard/touch, pause, settings, reduced motion      | Dipertahankan                 | DOM semantik dan dialog native di atas canvas                                                                           |
+| Hovercraft canyon tiga lajur                         | Diubah oleh referensi terbaru | Wahana orbital; launchpad, Bumi, dan Bulan menjadi visual utama                                                         |
+| Satu press memindahkan satu lane                     | Diubah                        | Input arah kontinu pada bidang x/y, dengan acceleration/damping dan batas posisi                                        |
+| Tidak ada thrust/fuel                                | Diubah untuk adaptasi orbital | Thrust memakai fuel; steering memakai RCS; cincin mengisi keduanya                                                      |
+| Semua waktu merupakan fase menghindar                | Diubah                        | Delapan detik awal adalah automatic launch; kontrol aktif sesudahnya                                                    |
+| WebGL-only dengan layar unsupported                  | Diperluas                     | WebGL 2 tetap renderer utama; Canvas projected 3D menjadi fallback yang telah menjalankan misi lengkap di preview cloud |
+| Rubrik internal ≥85/100                              | Belum dinilai                 | Tidak ada skor review manusia atau angka kualitas yang dibuat untuk mengisi target                                      |
 
 PRD lama tidak boleh digunakan untuk menganggap mekanik tiga lajur masih berlaku. Aturan implementasi aktual dibaca dari `src/simulation.js` dan kontrak input di `src/main.js`.
 
@@ -62,20 +64,20 @@ Pause teramati menahan timer pada 01:13 selama settings dibuka dan mute, reduced
 
 ## 6. Bukti yang tersedia dan yang belum tersedia
 
-| Area | Bukti/status saat catatan ini ditulis |
-|---|---|
-| Simulasi | 21 tes Node dilaporkan lulus oleh agent implementasi; sumber tes ada di `tests/simulation.test.mjs` |
-| Fairness dasar course | Pilot kontrol biasa mencapai 20 cincin dan nol hit pada timestep 30/60/120 Hz |
-| Integritas sumber UI | Required ID diperiksa; unit HUD diperbaiki agar tidak terduplikasi |
-| Build | Kegagalan placeholder string telah diperbaiki pada alat build |
-| WebGL cloud | Context tidak tersedia; renderer utama belum diuji berhasil pada lingkungan ini |
-| Fallback renderer | Canvas projected 3D menampilkan seluruh fase; satu run aktif 75 detik selesai dengan skor 900 |
-| Kontrol dan lifecycle browser | Pause 01:13, settings, mute, reduced motion, Low quality, resume, arah kanan, thrust, replay, Quit, dan best score diperiksa |
-| Diagnostik interval frame | 4.473 sampel; median 16,7 ms, p95 16,7 ms; Chrome cloud, Canvas, 1363 × 936, DPR 1, Balanced |
-| Responsive | QA sedang berlangsung; tidak ada klaim seluruh viewport lulus |
-| Pembukaan file lokal dan offline | Belum diuji |
-| Audio | AudioContext `running`; kualitas suara pada speaker/headphone belum ditinjau |
-| Playtest manusia dan GPU benchmark | Belum dilakukan; diagnostik loop aplikasi bukan pengganti keduanya |
+| Area                               | Bukti/status saat catatan ini ditulis                                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Simulasi                           | 21 tes Node dilaporkan lulus oleh agent implementasi; sumber tes ada di `tests/simulation.test.mjs`                          |
+| Fairness dasar course              | Pilot kontrol biasa mencapai 20 cincin dan nol hit pada timestep 30/60/120 Hz                                                |
+| Integritas sumber UI               | Required ID diperiksa; unit HUD diperbaiki agar tidak terduplikasi                                                           |
+| Build                              | Kegagalan placeholder string telah diperbaiki pada alat build                                                                |
+| WebGL cloud                        | Context tidak tersedia; renderer utama belum diuji berhasil pada lingkungan ini                                              |
+| Fallback renderer                  | Canvas projected 3D menampilkan seluruh fase; satu run aktif 75 detik selesai dengan skor 900                                |
+| Kontrol dan lifecycle browser      | Pause 01:13, settings, mute, reduced motion, Low quality, resume, arah kanan, thrust, replay, Quit, dan best score diperiksa |
+| Diagnostik interval frame          | 4.473 sampel; median 16,7 ms, p95 16,7 ms; Chrome cloud, Canvas, 1363 × 936, DPR 1, Balanced                                 |
+| Responsive                         | QA sedang berlangsung; tidak ada klaim seluruh viewport lulus                                                                |
+| Pembukaan file lokal dan offline   | Belum diuji                                                                                                                  |
+| Audio                              | AudioContext `running`; kualitas suara pada speaker/headphone belum ditinjau                                                 |
+| Playtest manusia dan GPU benchmark | Belum dilakukan; diagnostik loop aplikasi bukan pengganti keduanya                                                           |
 
 Hasil pilot otomatis menunjukkan adanya jalur yang dapat dilalui oleh kontrol game. Run browser merupakan interaksi nyata oleh agent, bukan playtest manusia. Kedua bukti ini belum membuktikan seluruh jalur pilihan pemain sama mudahnya atau bahwa hazard selalu terbaca pada setiap ukuran layar. Angka interval frame adalah diagnostik aplikasi pada konfigurasi di atas; jangan mengubahnya menjadi klaim FPS universal.
 

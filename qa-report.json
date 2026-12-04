@@ -1,205 +1,232 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "project": "AEROVA: Orbital Relay",
+  "release": "1.1.0",
   "date": "2026-12-04",
   "timezone": "Asia/Bangkok",
   "status": "partial",
+  "scope": "Professional source refactor of the approved 1.0.0 game/UI; this report records tests run against release 1.1.0.",
   "artifact": {
     "file": "index.html",
-    "bytes": 758015,
-    "sha256": "72fd5a940e88b80116ff414cc927f5fc7e153d459e034e53961c117d9ff733b8",
-    "runtimeExternalAssets": 0
+    "bytes": 782633,
+    "sha256": "56eb433e2fe44275d39dd3859e2047d3f6401c0f8b38ff26d2e91d5e2c4970ce",
+    "runtimeExternalAssets": 0,
+    "idCount": 54,
+    "inlineIconInstances": 29,
+    "uniqueHeroicons": 16
   },
   "checks": {
     "build": {
       "status": "passed",
-      "evidence": "Real Tailwind CLI and esbuild completed. Root index.html and dist/index.html are byte-identical. npm run check passed at 758015 bytes."
+      "evidence": "npm run verify completed. Two sequential production builds and a fresh installation from the extracted release candidate produced identical HTML SHA-256. Root and dist HTML are byte-identical; design-token alias is byte-identical."
     },
     "javascript": {
       "status": "passed",
-      "evidence": "21 Node simulation tests passed with zero failures. Source modules bundle successfully. No game-origin JavaScript exception was observed in the completed Canvas flight."
+      "evidence": "ESLint with --max-warnings 0, Prettier check, and 97 Node tests passed. Both observed 75-second Canvas browser missions completed with no captured game-origin error/warning entries. Browser-extension metadata errors are excluded."
     },
     "links": {
       "status": "passed",
-      "evidence": "The game uses DOM actions instead of navigation. components.html links to the existing index.html. Relative documentation links and GitHub Pages workflow paths were checked locally."
+      "evidence": "Local links in README, CONTRIBUTING, and docs resolve. The component catalog links to index.html; its action and native dialog were exercised in the actual browser."
     },
     "browser": {
       "status": "passed",
-      "evidence": "Chrome cloud via supported browser UI: Canvas 3D renderer loaded the menu, launch, Earth orbit, lunar result, controls, settings and native dialogs. A real 75-active-second mission completed. Scope: Canvas/HTTP; WebGL and file URL limitations are separate below."
+      "evidence": "Scope: Chrome cloud, HTTP, Canvas projected-3D backend. Menu, launchpad, Earth orbit, lunar approach, results, controls, settings, and portfolio dialogs were observed. Two active 75-second missions completed on the refactored build. This does not include GPU/WebGL or file URL execution."
     },
     "interactions": {
       "status": "passed",
-      "evidence": "Begin mission, controls, completion, score (900=4*100+500), replay reset, steering, thrust, P pause/resume, pause settings, volume, mute, reduced motion, Low/Balanced, Quit, and component catalog action/modal were exercised. Physical multitouch and audible output remain unreviewed."
+      "evidence": "Begin mission, P pause/resume, one-second resume countdown, settings from pause, volume, mute, reduced motion, Low/Balanced, C camera, right steering, Space thrust, replay reset, results-to-menu, help/about, and component catalog actions were exercised. Input hold on mobile UI buttons remains covered by isolated tests only; physical multitouch is unreviewed."
     },
     "responsive": {
       "status": "passed",
-      "evidence": "Responsive iframe viewports 360x640,390x844,526x296,844x390,1366x768 were inspected, plus the 1363x936 desktop page. A canvas backing-buffer resize defect was fixed with ResizeObserver. Recheck at526x296 showed matching buffer and CSS box; at1366x768 viewport,scroll size,canvas and buffer all matched."
+      "evidence": "Five same-origin iframe viewports inspected visually: 360x640, 390x844, 526x296, 844x390, 1366x768. At 360x640, 526x296, 844x390 and 1366x768 the document/client/scroll dimensions and canvas CSS/backing dimensions matched. Desktop top-level page was 1363x936 DPR 1. Mobile HUD and controls were visible at 390x844. These are browser viewport checks, not physical device tests."
     },
     "offline": {
       "status": "blocked",
-      "evidence": "Self-contained packaging checks passed and the live DOM contained no external script/style/media elements. Direct file:// verification was blocked by the cloud browser protocol policy (HTTP/HTTPS only). Network-disabled execution was not available and is not claimed."
+      "evidence": "Parsed HTML/CSS and bundle-import checks pass for self-contained output. The cloud browser allows HTTP/HTTPS only; file URL execution was previously refused by policy and was not retried through another route. No network-disabled browser run is claimed."
     },
     "visual": {
       "status": "passed",
-      "evidence": "The three supplied references were inspected and adapted into shuttle/Earth, launchpad/stack, and lunar compositions. Actual Canvas screenshots were reviewed. Portrait text contrast, landscape scaling and event-label expiry were fixed. Comparison is an art-direction review, not pixel-level equivalence."
+      "evidence": "Pre-refactor shell, ordered CSS rules and design values remain equal after formatting normalization. Live menu, launch, lunar scene, dialogs and responsive screens were inspected. Canvas/WebGL numerical baseline comparisons during refactor matched eight representative states per renderer. This is not a GPU pixel-diff or a numerical fidelity score."
     }
+  },
+  "automated": {
+    "command": "npm run verify",
+    "nodeVersion": "24.22.3",
+    "platform": "Linux",
+    "lint": "passed",
+    "format": "passed",
+    "tests": 97,
+    "passed": 97,
+    "failed": 0,
+    "skipped": 0,
+    "groups": {
+      "application": 11,
+      "audio": 12,
+      "flightInput": 8,
+      "inputAndPresentation": 3,
+      "coreLifecycle": 4,
+      "preferences": 4,
+      "rendering": 9,
+      "session": 6,
+      "simulationRegression": 5,
+      "simulation": 21,
+      "tooling": 11,
+      "uiContract": 3
+    },
+    "counting": "Node test runner total includes named nested cases. No skipped test or helper-only file is counted as a passing case.",
+    "routeValidation": {
+      "simulationRatesHz": [30, 60, 120],
+      "signals": 20,
+      "damage": 0,
+      "score": 2500,
+      "scope": "Ordinary-control automated pilot in the domain model, not measured browser FPS."
+    },
+    "baselineFixtures": [
+      "tests/fixtures/simulation-v1.json",
+      "tests/fixtures/audio-v1.json",
+      "tests/fixtures/ui-v1.json"
+    ],
+    "uiNormalization": "Fingerprints were derived from untouched pre-refactor source. Normalization excludes indentation, blank CSS separators, and noscript formatting; the baseline and current representations were compared before recording fingerprints."
+  },
+  "browserFlights": [
+    {
+      "scenario": "Idle route with pause/settings/resume and camera change",
+      "completed": true,
+      "activeSeconds": 75,
+      "score": 900,
+      "collected": 4,
+      "finishBonus": 500,
+      "renderer": "canvas-3d",
+      "quality": "balanced",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "dpr": 1
+      },
+      "frameIntervals": {
+        "samples": 4407,
+        "medianMs": 16.7,
+        "p95Ms": 16.8
+      },
+      "audioContextState": "running",
+      "engineActiveAfterFinish": false
+    },
+    {
+      "scenario": "Replay with 1.5-second right-steering hold and 1.5-second thrust hold",
+      "completed": true,
+      "activeSeconds": 75,
+      "score": 700,
+      "collected": 2,
+      "finishBonus": 500,
+      "renderer": "canvas-3d",
+      "quality": "balanced",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "dpr": 1
+      },
+      "frameIntervals": {
+        "samples": 4428,
+        "medianMs": 16.7,
+        "p95Ms": 16.8
+      },
+      "audioContextState": "running",
+      "engineActiveAfterFinish": false
+    }
+  ],
+  "browserObservations": {
+    "pause": "HUD remained byte-identical at 01:12 while volume, mute, reduced motion and quality settings changed. P returned through a one-second resume countdown.",
+    "replay": "Initial mission score 0, shield 3, fuel 100, RCS 100 and countdown 3 were observed after Fly again.",
+    "controls": "Right hold reduced RCS and visibly moved the craft right. Space hold consumed fuel faster. C exposed the Wide flight camera notice.",
+    "persistence": "Existing best 900 remained after the 700-point second mission and return to menu; this is persistence in the tested browser context.",
+    "mobileFocus": "The responsive iframe entered its pause dialog during the attempted sustained-control check. No pass is claimed for physical touch or held activation on the live mobile UI. EventTarget-based input tests cover those ownership/release cases separately.",
+    "console": "No game-origin error or warning in the captured main-tab log. The browser tool sandbox did not expose custom window globals; diagnostics were read from the application flight log rather than treating sandbox access errors as game exceptions.",
+    "performanceScope": "requestAnimationFrame intervals from these individual Canvas cloud runs only. Not a GPU benchmark or a universal FPS guarantee."
   },
   "pageResults": [
     {
       "file": "index.html",
-      "interaction": "Start, complete, replay, pause/resume and adjust game settings",
       "status": "passed",
-      "evidence": "Actual browser UI observations and the AEROVA flight report; Canvas renderer."
+      "scope": "Canvas/HTTP",
+      "interaction": "Start, complete, replay, pause/resume, settings, keyboard flight, camera, menu/help/about."
     },
     {
       "file": "components.html",
-      "interaction": "Initialize flight state and open/close native mission dialog",
       "status": "passed",
-      "evidence": "Button changed to Systems ready; dialog opened and Escape returned focus."
+      "interaction": "Initialize flight changed to Systems ready; mission dialog opened; Escape returned focus to its trigger."
     }
   ],
   "viewports": [
     {
       "width": 360,
       "height": 640,
-      "method": "same-origin responsive iframe; desktop mouse input"
+      "method": "same-origin iframe with desktop input"
     },
     {
       "width": 390,
       "height": 844,
-      "method": "same-origin responsive iframe; desktop mouse input"
+      "method": "same-origin iframe with desktop input"
     },
     {
       "width": 526,
       "height": 296,
-      "method": "same-origin responsive iframe; desktop mouse input"
+      "method": "same-origin iframe with desktop input"
     },
     {
       "width": 844,
       "height": 390,
-      "method": "same-origin responsive iframe; desktop mouse input"
+      "method": "same-origin iframe with desktop input"
     },
     {
       "width": 1366,
       "height": 768,
-      "method": "same-origin responsive iframe; desktop mouse input"
+      "method": "same-origin iframe with desktop input"
     },
     {
       "width": 1363,
       "height": 936,
+      "dpr": 1,
       "method": "top-level Chrome cloud page"
     }
   ],
-  "referenceComparisons": [
-    {
-      "referenceId": "ref-01",
-      "page": "index.html",
-      "viewport": {
-        "width": 1363,
-        "height": 936
-      },
-      "evidence": "Observed shuttle silhouette, engine glow, large Earth limb and peripheral resource instruments during Earth orbit.",
-      "differences": "Original procedural geometry, palette and typography. Forward arcade view instead of a copied simulation interface."
-    },
-    {
-      "referenceId": "ref-02",
-      "page": "index.html",
-      "viewport": {
-        "width": 1363,
-        "height": 936
-      },
-      "evidence": "Observed cratered Moon dominating the lunar composition and vehicle with visible exhaust.",
-      "differences": "Same relay shuttle rather than a separate large rocket. Moon and craters are generated in code."
-    },
-    {
-      "referenceId": "ref-03",
-      "page": "index.html",
-      "viewport": {
-        "width": 1363,
-        "height": 936
-      },
-      "evidence": "Observed shuttle, orange external tank, two boosters, tower and launchpad in the launch/countdown scene.",
-      "differences": "Stylized geometry and simplified terrain; no photographic assets or original game model used."
-    }
-  ],
-  "simulation": {
-    "command": "npm test",
-    "tests": 21,
-    "passed": 21,
-    "failed": 0,
-    "routeValidation": {
-      "simulationRatesHz": [
-        30,
-        60,
-        120
-      ],
-      "signals": 20,
-      "damage": 0,
-      "score": 2500,
-      "note": "Automated ordinary-control pilot in the pure model, not browser FPS or a human playtest."
-    }
-  },
-  "browserFlight": {
-    "renderer": "canvas-3d",
-    "completed": true,
-    "activeSeconds": 75,
-    "score": 900,
-    "collected": 4,
-    "finishBonus": 500,
-    "viewport": {
-      "width": 1363,
-      "height": 936,
-      "dpr": 1
-    },
-    "quality": "balanced",
-    "frameIntervals": {
-      "samples": 4473,
-      "medianMs": 16.7,
-      "p95Ms": 16.7,
-      "scope": "Application requestAnimationFrame intervals from one cloud browser run; no universal FPS claim."
-    },
-    "audioContextState": "running",
-    "completedRunsObserved": 2,
-    "finalBuildRepeat": {
-      "activeSeconds": 75,
-      "score": 900,
-      "collected": 4,
-      "finishBonus": 500,
-      "frameIntervalSamples": 4466,
-      "medianMs": 16.7,
-      "p95Ms": 16.7,
-      "renderer": "canvas-3d",
-      "viewport": "1363x936 DPR1",
-      "quality": "balanced"
-    },
-    "finalBuildApplicationErrorsObserved": 0,
-    "consoleScope": "Game-origin error/warning entries after the final build loaded; unrelated browser extension metadata errors excluded."
-  },
-  "knownDifferences": [
-    "Single playable HTML supersedes the skill default of seven product pages. A separate component catalog is a development aid.",
-    "PRD canyon lane switching was adapted to an orbital x/y flight course in response to the newer user references.",
-    "Canvas compatibility rendering and WebGL use the same simulation but different graphics pipelines.",
-    "The planet surface is stylized and procedural, not photographic."
-  ],
-  "limitations": [
-    "The cloud browser has no WebGL context; the primary Three.js GPU renderer has not been visually or performance-validated here.",
-    "Direct file URL and network-disabled browser runs were not verified.",
-    "No physical iOS/Android multitouch test or speaker/headphone listening review was performed.",
-    "Pointer controls were visible in the small iframe; an attempted native long press encountered an auto-pause dialog, so physical touch hold behavior is not marked verified.",
-    "Cross-browser Safari/Firefox, GPU context restore, blocked localStorage and fullscreen behavior were not exercised in the live browser.",
-    "The configured GitHub workflow has not run on a remote repository; publication is performed by the owner."
-  ],
   "packaging": {
-    "method": "Adapted single-game source package; preserves .github workflow and .gitignore.",
+    "status": "passed",
+    "sourceFiles": 117,
+    "method": "Explicit source allowlist; sorted members; fixed ZIP timestamps; CRC readback and byte comparison of every member.",
+    "cleanExtraction": {
+      "status": "passed",
+      "commands": ["npm ci", "npm run verify"],
+      "htmlMatchesSourceBuild": true,
+      "note": "Performed on the extracted release candidate with a fresh node_modules. Final QA/document metadata is completed after browser observations; production code and HTML remain the verified bytes."
+    },
+    "reproducibleHtml": true,
     "originalReferenceImagesIncluded": false,
     "internalQaScreenshotsIncluded": false,
     "excludes": [
       "node_modules",
       ".git",
       ".openai",
-      "archives",
       "environment files",
+      "archives",
       "internal captures"
     ]
-  }
+  },
+  "repositoryVerification": {
+    "platform": "Windows",
+    "nodeVersion": "22.23.4",
+    "verify": "passed",
+    "testsPassed": 97,
+    "htmlMatchesReleaseArtifact": true,
+    "sourceArchiveFiles": 121,
+    "repeatedArchiveBytesMatch": true,
+    "archiveCrcReadback": "passed"
+  },
+  "limitations": [
+    "The primary Three.js WebGL/GPU renderer has not been visually or performance-validated in this cloud browser. Resource, fallback and numerical tests are separate evidence.",
+    "Direct file URL and truly network-disabled execution were not verified.",
+    "No physical iOS/Android multitouch or speaker/headphone listening review was performed; mobile hold behavior was not certified from the iframe attempt.",
+    "Safari/Firefox, GPU context restoration, browser-blocked localStorage, and fullscreen were not exercised in the live browser. Relevant failure/lifecycle paths have isolated tests where listed.",
+    "CI defines Linux/Windows checks, but neither a remote workflow run nor a public GitHub deployment was performed during this task.",
+    "JSDoc documents contracts; the project does not claim a full static typecheck."
+  ]
 }

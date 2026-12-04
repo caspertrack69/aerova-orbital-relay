@@ -1,19 +1,26 @@
-import {readFile,stat} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const html=await readFile('index.html','utf8');
-const bytes=Buffer.byteLength(html);
-assert(bytes<5*1024*1024,'Single file exceeds project budget');
-assert(!/<script[^>]+\bsrc\s*=/i.test(html),'External script');
-assert(!/<link[^>]+rel=["']stylesheet/i.test(html),'External stylesheet');
-assert(!/<(?:img|audio|video|source)[^>]+\bsrc\s*=["'](?:https?:|\.\/|\/)/i.test(html),'External media');
-assert(!/<style[^>]*>[\s\S]*?@import\s/i.test(html),'Uncompiled CSS import');
-assert(!/\{\{(?:CSS|SCRIPT|LICENSES|icon:)/.test(html),'Unresolved template placeholder');
-assert(html.includes('data-icon="heroicons:'),'Icons missing');
-assert(html.includes('Tailwind Labs'),'Dependency notice missing');
-assert.equal(await readFile('design-system.json','utf8'),await readFile('desigsystem.json','utf8'),'Token alias differs');
-assert.equal(html,await readFile('dist/index.html','utf8'),'Published artifact differs');
-const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(ids.length,new Set(ids).size,'Duplicate HTML ID');
-for(const id of ['space-canvas','menu','hud','results','pause-dialog','settings-dialog','controls-dialog','about-dialog'])assert(ids.includes(id),`Missing ${id}`);
-console.log(JSON.stringify({status:'passed',bytes,sha256:createHash('sha256').update(html).digest('hex'),idCount:ids.length,package:'single-html'},null,2));
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { inspectGameHtml } from './lib/html.mjs';
+import { reportCliFailure } from './lib/files.mjs';
+import { isMainModule, PROJECT_ROOT } from './lib/paths.mjs';
+
+export async function checkArtifact(root = PROJECT_ROOT) {
+  const [html, published, tokens, alias] = await Promise.all([
+    readFile(resolve(root, 'index.html'), 'utf8'),
+    readFile(resolve(root, 'dist/index.html'), 'utf8'),
+    readFile(resolve(root, 'design-system.json'), 'utf8'),
+    readFile(resolve(root, 'desigsystem.json'), 'utf8'),
+  ]);
+  assert.equal(html, published, 'Root and published HTML differ; run npm run build');
+  assert.equal(tokens, alias, 'Design-token alias differs; run npm run tokens');
+  return { status: 'passed', ...inspectGameHtml(html), package: 'single-html' };
+}
+
+if (isMainModule(import.meta.url)) {
+  try {
+    console.log(JSON.stringify(await checkArtifact(), null, 2));
+  } catch (error) {
+    reportCliFailure('Artifact check failed', error);
+  }
+}

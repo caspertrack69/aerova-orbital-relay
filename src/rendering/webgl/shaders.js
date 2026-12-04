@@ -1,0 +1,3 @@
+// Dedicated shader source keeps rendering math separate from scene assembly.
+export const atmosphereVertex = `varying vec3 vN; varying vec3 vP; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vP=wp.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*wp; }`;
+export const atmosphereFragment = `uniform vec3 tint; uniform float opacity; varying vec3 vN; varying vec3 vP; void main(){vec3 viewDir=normalize(cameraPosition-vP);float rim=pow(1.0-abs(dot(normalize(vN),viewDir)),3.5);float sun=.25+.75*max(0.0,dot(normalize(vN),normalize(vec3(-.5,.7,.6))));gl_FragColor=vec4(tint,rim*sun*opacity);}`;

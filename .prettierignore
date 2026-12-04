@@ -1,0 +1,15 @@
+node_modules/
+dist/
+assets/css/app.css
+src/tokens.css
+/index.html
+/components.html
+asset-manifest.json
+package-lock.json
+desigsystem.json
+licenses/
+coverage/
+qa-captures/
+captures/
+releases/
+*.zip

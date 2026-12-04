@@ -2,13 +2,7 @@
   "schemaVersion": "1.0.0",
   "name": "aerova-orbital",
   "status": "partial",
-  "stack": [
-    "html",
-    "tailwindcss",
-    "vanilla-js",
-    "threejs",
-    "web-audio"
-  ],
+  "stack": ["html", "tailwindcss", "vanilla-js", "threejs", "web-audio"],
   "iconSet": "heroicons",
   "catalog": "components.html",
   "pages": [
@@ -19,11 +13,7 @@
       "purpose": "Play a 75-second launch-to-lunar arcade mission",
       "primaryInteraction": "Launch, fly through signal gates, avoid debris, and finish",
       "referenceStatus": "adapted",
-      "referenceId": [
-        "ref-01",
-        "ref-02",
-        "ref-03"
-      ],
+      "referenceId": ["ref-01", "ref-02", "ref-03"],
       "status": "complete"
     }
   ],
@@ -43,5 +33,14 @@
   "scopeOverride": "The user-requested single HTML playable game supersedes the skill default of seven separate pages; no unrelated pages are added.",
   "implementationStatus": "complete",
   "qaReport": "qa-report.json",
-  "qaSummary": "Playable implementation complete; offline verification blocked by browser policy and primary WebGL unverified in this environment."
+  "qaSummary": "97 tests and quality/build gates passed; two Canvas/HTTP browser missions completed after refactor. Primary GPU, physical device/audio, and full offline verification remain limited as documented.",
+  "release": "1.1.0",
+  "codeQuality": {
+    "architecture": "docs/architecture.md",
+    "audit": "docs/code-quality-audit.md",
+    "verify": "npm run verify",
+    "sourcePackage": "npm run package",
+    "testsPassed": 97,
+    "uiPreserved": true
+  }
 }
